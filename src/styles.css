@@ -84,6 +84,22 @@
     background-image: var(--gradient-bg);
     background-attachment: fixed;
     min-height: 100vh;
+    overflow-x: hidden;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 3px,
+      oklch(1 0 0 / 2%) 3px,
+      oklch(1 0 0 / 2%) 4px
+    );
+    z-index: 1;
+    mix-blend-mode: overlay;
   }
 }
 

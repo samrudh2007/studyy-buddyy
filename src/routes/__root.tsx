@@ -84,6 +84,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:description", content: "AI-powered study assistant that summarizes notes, generates quiz questions, and creates quick revision points for students." },
       { property: "og:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/955693ac-a457-4360-8d80-3425fbf9da87" },
       { name: "twitter:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/955693ac-a457-4360-8d80-3425fbf9da87" },
+      { name: "google-site-verification", content: "CW5RIrOJnqwIgVDXm2Ul73U0KGsF58lxOOiv5ztjkzM" },
     ],
     links: [
       {

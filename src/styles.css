@@ -84,6 +84,22 @@
     background-image: var(--gradient-bg);
     background-attachment: fixed;
     min-height: 100vh;
+    overflow-x: hidden;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 3px,
+      oklch(1 0 0 / 2%) 3px,
+      oklch(1 0 0 / 2%) 4px
+    );
+    z-index: 1;
+    mix-blend-mode: overlay;
   }
 }
 
@@ -114,7 +130,40 @@
       linear-gradient(oklch(0.78 0.18 200 / 8%) 1px, transparent 1px),
       linear-gradient(90deg, oklch(0.78 0.18 200 / 8%) 1px, transparent 1px);
     background-size: 40px 40px;
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
   }
+  .font-display {
+    font-family: "JetBrains Mono", "Fira Code", ui-monospace, monospace;
+    letter-spacing: -0.02em;
+  }
+  .neon-border {
+    position: relative;
+  }
+  .neon-border::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, oklch(0.78 0.18 200 / 80%), oklch(0.7 0.22 310 / 80%), transparent 70%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+            mask-composite: exclude;
+    pointer-events: none;
+  }
+  .text-glow {
+    text-shadow: 0 0 24px oklch(0.78 0.18 200 / 60%), 0 0 60px oklch(0.7 0.22 310 / 30%);
+  }
+  .corner-frame::before,
+  .corner-frame::after {
+    content: "";
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    border: 1px solid oklch(0.78 0.18 200 / 70%);
+  }
+  .corner-frame::before { top: -1px; left: -1px; border-right: 0; border-bottom: 0; }
+  .corner-frame::after { bottom: -1px; right: -1px; border-left: 0; border-top: 0; }
 }
 
 @keyframes pulse-ring {
@@ -134,3 +183,33 @@
   50% { transform: translateY(-8px); }
 }
 .animate-float { animation: float-slow 4s ease-in-out infinite; }
+
+@keyframes gradient-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+.animate-gradient {
+  background-size: 200% 200%;
+  animation: gradient-shift 6s ease infinite;
+}
+
+@keyframes blob {
+  0%, 100% { transform: translate(0,0) scale(1); }
+  33% { transform: translate(40px,-30px) scale(1.1); }
+  66% { transform: translate(-30px,30px) scale(0.95); }
+}
+.animate-blob { animation: blob 14s ease-in-out infinite; }
+
+@keyframes scan {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(2000%); }
+}
+.animate-scan { animation: scan 4s linear infinite; }
+
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  45% { opacity: 0.85; }
+  50% { opacity: 1; }
+  55% { opacity: 0.92; }
+}
+.animate-flicker { animation: flicker 5s ease-in-out infinite; }

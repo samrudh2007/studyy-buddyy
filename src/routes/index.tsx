@@ -114,42 +114,66 @@ function Index() {
 
   return (
     <div className="relative min-h-screen overflow-hidden">
-      <div className="pointer-events-none absolute inset-0 grid-bg opacity-30" />
+      {/* Ambient backdrop */}
+      <div className="pointer-events-none absolute inset-0 grid-bg opacity-40" />
+      <div className="pointer-events-none absolute -top-32 -left-32 h-[420px] w-[420px] rounded-full bg-primary/30 blur-3xl animate-blob" />
+      <div className="pointer-events-none absolute top-40 -right-32 h-[460px] w-[460px] rounded-full bg-accent/30 blur-3xl animate-blob" style={{ animationDelay: "-6s" }} />
+      <div className="pointer-events-none absolute bottom-0 left-1/3 h-[360px] w-[360px] rounded-full bg-primary/20 blur-3xl animate-blob" style={{ animationDelay: "-3s" }} />
+
       <Toaster theme="dark" position="top-center" />
 
-      <main className="relative mx-auto max-w-5xl px-4 py-10 sm:py-16">
+      <main className="relative z-10 mx-auto max-w-5xl px-4 py-10 sm:py-16">
         {/* Hero */}
-        <header className="mb-10 text-center">
-          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-border bg-card/50 px-4 py-1.5 text-xs uppercase tracking-widest text-muted-foreground">
-            <Zap className="h-3 w-3 text-primary" />
-            AI-powered study companion
+        <header className="mb-12 text-center">
+          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-primary/30 bg-card/60 px-4 py-1.5 text-[10px] uppercase tracking-[0.25em] text-primary backdrop-blur animate-flicker">
+            <span className="relative flex h-1.5 w-1.5">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-75" />
+              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-primary" />
+            </span>
+            <Zap className="h-3 w-3" />
+            Neural study engine · v2.0
           </div>
-          <h1 className="text-4xl font-bold tracking-tight sm:text-6xl">
-            <span className="text-gradient">Smart Study</span>
+          <h1 className="font-display text-5xl font-bold leading-[0.95] tracking-tight sm:text-7xl">
+            <span className="text-gradient animate-gradient text-glow">SMART STUDY</span>
             <br />
-            <span className="text-foreground">Summarizer</span>
+            <span className="text-foreground/90">SUMMARIZER</span>
           </h1>
+          <div className="mx-auto mt-5 flex max-w-md items-center justify-center gap-2 text-[10px] uppercase tracking-[0.3em] text-muted-foreground">
+            <span className="h-px flex-1 bg-gradient-to-r from-transparent to-border" />
+            <span>Paste · Process · Master</span>
+            <span className="h-px flex-1 bg-gradient-to-l from-transparent to-border" />
+          </div>
           <p className="mx-auto mt-4 max-w-xl text-sm text-muted-foreground sm:text-base">
-            Paste your notes. Get a sharp summary, key formulas, and a quiz —
-            instantly.
+            Drop your notes into the cortex. Get a sharp summary, key formulas, and a quiz —
+            engineered in seconds.
           </p>
         </header>
 
         {/* Input */}
-        <section className="glass rounded-2xl p-5 shadow-glow sm:p-6">
-          <label className="mb-2 block text-xs uppercase tracking-widest text-muted-foreground">
-            Your notes
-          </label>
-          <textarea
-            value={notes}
-            onChange={(e) => setNotes(e.target.value)}
-            placeholder="Paste lecture notes, textbook excerpts, or revision material here…"
-            rows={10}
-            className="w-full resize-y rounded-xl border border-border bg-input/40 p-4 text-sm leading-relaxed text-foreground outline-none transition placeholder:text-muted-foreground/60 focus:border-primary focus:ring-2 focus:ring-primary/30"
-          />
+        <section className="corner-frame neon-border relative glass rounded-2xl p-5 shadow-glow sm:p-6">
+          <div className="mb-3 flex items-center justify-between">
+            <label className="block text-[10px] uppercase tracking-[0.25em] text-primary">
+              ▮ Input · Raw Knowledge Stream
+            </label>
+            <span className="font-display text-[10px] uppercase tracking-widest text-muted-foreground">
+              SYS://NOTES.IN
+            </span>
+          </div>
+          <div className="relative overflow-hidden rounded-xl">
+            <textarea
+              value={notes}
+              onChange={(e) => setNotes(e.target.value)}
+              placeholder="// Paste lecture notes, textbook excerpts, or revision material here…"
+              rows={10}
+              className="w-full resize-y rounded-xl border border-border bg-input/40 p-4 font-mono text-sm leading-relaxed text-foreground outline-none transition placeholder:text-muted-foreground/50 focus:border-primary focus:ring-2 focus:ring-primary/30"
+            />
+            {loading && (
+              <div className="pointer-events-none absolute inset-x-0 top-0 h-12 bg-gradient-to-b from-primary/40 to-transparent blur-md animate-scan" />
+            )}
+          </div>
           <div className="mt-4 flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <div className="text-xs text-muted-foreground">
-              {notes.length.toLocaleString()} characters
+            <div className="font-display text-[10px] uppercase tracking-widest text-muted-foreground">
+              ◉ {notes.length.toLocaleString()} chars · {notes.trim() ? notes.trim().split(/\s+/).length : 0} tokens
             </div>
             <div className="flex flex-wrap gap-2 sm:justify-end">
               <Button
@@ -164,10 +188,10 @@ function Index() {
               <Button
                 onClick={handleGenerate}
                 disabled={loading}
-                className="bg-gradient-primary text-primary-foreground shadow-neon hover:opacity-90"
+                className="relative bg-gradient-primary text-primary-foreground shadow-neon transition hover:opacity-90 hover:shadow-[0_0_40px_oklch(0.78_0.18_200/60%)]"
               >
                 <Sparkles className="mr-2 h-4 w-4" />
-                {loading ? "Generating…" : "Generate Study Pack"}
+                {loading ? "Processing…" : "Generate Study Pack"}
               </Button>
             </div>
           </div>

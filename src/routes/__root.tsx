@@ -72,14 +72,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
+      { title: "StudyBuddy AI – Smart Notes Summarizer" },
+      { name: "description", content: "AI-powered study assistant that summarizes notes, generates quiz questions, and creates quick revision points for students." },
       { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { property: "og:title", content: "StudyBuddy AI – Smart Notes Summarizer" },
+      { property: "og:description", content: "AI-powered study assistant that summarizes notes, generates quiz questions, and creates quick revision points for students." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "twitter:site", content: "@Lovable" },
+      { name: "twitter:title", content: "StudyBuddy AI – Smart Notes Summarizer" },
+      { name: "twitter:description", content: "AI-powered study assistant that summarizes notes, generates quiz questions, and creates quick revision points for students." },
+      { property: "og:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/955693ac-a457-4360-8d80-3425fbf9da87" },
+      { name: "twitter:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/955693ac-a457-4360-8d80-3425fbf9da87" },
     ],
     links: [
       {
